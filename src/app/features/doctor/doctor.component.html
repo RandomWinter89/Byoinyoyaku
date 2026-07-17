@@ -1,0 +1,91 @@
+<div class="page-wrapper">
+  <app-header [user]="currentUser"/>
+
+  <main class="doctors container">
+
+    <div class="doctors__header">
+      <div>
+        <h1 class="page-title">Doctors</h1>
+        <p class="page-subtitle">Our verified network of specialists.</p>
+      </div>
+      <a class="btn btn--primary" routerLink="/appointments/new">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Book Now
+      </a>
+    </div>
+
+    <!-- Loading -->
+    @if (loading) {
+      <div class="doctors__grid">
+        @for (i of skeletons; track $index) {
+          <div class="doctor-card card skeleton-card">
+            <div class="sk sk--avatar"></div>
+            <div class="sk sk--name"></div>
+            <div class="sk sk--text"></div>
+            <div class="sk sk--text2"></div>
+            <div class="sk sk--btn"></div>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Empty -->
+    @else if (doctors.length === 0) {
+      <div class="empty-state card">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+          <path d="M16 3.13a4 4 0 010 7.75"/>
+        </svg>
+        <p>No doctors available at the moment.</p>
+      </div>
+    }
+
+    <!-- Grid -->
+    @else {
+      <div class="doctors__grid">
+        @for (doc of doctors; track doc.id) {
+          <div class="doctor-card card" (click)="viewDoctor(doc)">
+
+            <div class="doctor-card__avatar" [style.--hue]="getHue(doc)">
+              {{ getInitials(doc) }}
+            </div>
+
+            <div class="doctor-card__info">
+              <h3 class="doctor-card__name">Dr. {{ doc.firstName }} {{ doc.lastName }}</h3>
+              <span class="badge badge--blue">{{ doc.role }}</span>
+            </div>
+
+            <div class="doctor-card__meta">
+              <div class="doctor-card__meta-row">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <span>{{ doc.email }}</span>
+              </div>
+              <div class="doctor-card__meta-row">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                </svg>
+                <span>{{ doc.phone }}</span>
+              </div>
+            </div>
+
+            <div class="doctor-card__footer">
+              <button class="btn btn--primary"
+                      (click)="$event.stopPropagation(); bookDoctor(doc)">
+                Book
+              </button>
+            </div>
+
+          </div>
+        }
+      </div>
+    }
+
+  </main>
+</div>

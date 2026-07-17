@@ -1,0 +1,108 @@
+<div class="sign-page">
+
+  <!-- Left: Brand Panel -->
+  <aside class="sign-page__brand">
+    <div class="brand-inner">
+      <div class="brand-logo">
+        <span>MediSys</span>
+      </div>
+      <div class="brand-copy">
+        <h1>Healthcare<br><em>simplified.</em></h1>
+        <p>Book appointments, manage your health, and connect with specialists — all in one place.</p>
+      </div>
+    </div>
+    <div class="brand-bg-grid" aria-hidden="true"></div>
+  </aside>
+
+  <!-- Right: Auth Card -->
+  <main class="sign-page__form">
+    <div class="auth-card card">
+
+      <div class="auth-card__tabs">
+        <button
+          class="tab-btn"
+          [class.active]="mode === 'signin'"
+          (click)="setMode('signin')">
+          Sign In
+        </button>
+        <button
+          class="tab-btn"
+          [class.active]="mode === 'signup'"
+          (click)="setMode('signup')">
+          Create Account
+        </button>
+      </div>
+
+      <form class="auth-card__body" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Sign Up Extra Fields -->
+        @if (mode === 'signup') {
+          <div class="field-row">
+            <div class="field">
+              <label for="firstName">First Name</label>
+              <input id="firstName" type="text" placeholder="Jane"
+                     [(ngModel)]="form.firstName" name="firstName"/>
+            </div>
+            <div class="field">
+              <label for="lastName">Last Name</label>
+              <input id="lastName" type="text" placeholder="Doe"
+                     [(ngModel)]="form.lastName" name="lastName"/>
+            </div>
+          </div>
+        }
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" placeholder="you@example.com"
+                 [(ngModel)]="form.email" name="email" autocomplete="email"/>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-icon-wrap">
+            <input id="password"
+                   [type]="showPassword ? 'text' : 'password'"
+                   placeholder="••••••••"
+                   [(ngModel)]="form.password" name="password"/>
+            <button type="button" class="btn btn--icon input-toggle"
+                    (click)="showPassword = !showPassword"
+                    [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                @if (!showPassword) {
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                } @else {
+                  <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19M1 1l22 22"/>
+                }
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        @if (mode === 'signin') {
+          <div class="auth-card__meta">
+            <label class="checkbox-label">
+              <input type="checkbox" [(ngModel)]="form.remember" name="remember"/>
+              <span>Remember me</span>
+            </label>
+            <a class="link" href="#">Forgot password?</a>
+          </div>
+        }
+
+        @if (errorMessage) {
+          <div class="alert alert--error">{{ errorMessage }}</div>
+        }
+
+        <button type="submit" class="btn btn--primary btn--lg submit-btn" [disabled]="loading">
+          @if (loading) {
+            <span class="spinner"></span>
+          }
+          {{ mode === 'signin' ? 'Sign In' : 'Create Account' }}
+        </button>
+
+      </form>
+
+    </div>
+  </main>
+
+</div>

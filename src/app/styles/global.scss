@@ -1,0 +1,200 @@
+/* =========================================
+   MEDISYS — Global Design Tokens & Base
+   Sci-fi Minimalist / Clinical Comfort
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@400;600;700&display=swap');
+
+/* ── Tokens ── */
+:root {
+  /* Background Layers */
+  --bg-base:        #F4F7FA;
+  --bg-surface:     #FFFFFF;
+  --bg-subtle:      #EDF1F7;
+  --bg-overlay:     rgba(255,255,255,0.85);
+
+  /* Clinical Accent Palette */
+  --accent-primary:   #1A8CFF;    /* active blue  */
+  --accent-secondary: #0DCFB4;    /* teal pulse   */
+  --accent-danger:    #FF4D6A;
+  --accent-warn:      #FFB547;
+
+  /* Text */
+  --text-primary:   #1C2B3A;
+  --text-secondary: #5B6F84;
+  --text-muted:     #A0B3C6;
+  --text-inverse:   #FFFFFF;
+
+  /* Borders */
+  --border-light:   #DDE5EF;
+  --border-focus:   var(--accent-primary);
+
+  /* Shadows */
+  --shadow-sm:  0 1px 4px rgba(26,60,100,.06);
+  --shadow-md:  0 4px 16px rgba(26,60,100,.10);
+  --shadow-lg:  0 12px 40px rgba(26,60,100,.14);
+
+  /* Radii */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-xl:  32px;
+
+  /* Motion */
+  --ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
+  --duration:   220ms;
+
+  /* Typography */
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Utility Classes ── */
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Shared Button System ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--duration) var(--ease-out);
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+
+  &--primary {
+    background: var(--accent-primary);
+    color: var(--text-inverse);
+    &:hover { background: #0F7AE8; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  }
+
+  &--secondary {
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    border: 1px solid var(--border-light);
+    &:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    &:hover { background: var(--bg-subtle); color: var(--text-primary); }
+  }
+
+  &--danger {
+    background: transparent;
+    color: var(--accent-danger);
+    border: 1px solid rgba(255,77,106,.25);
+    &:hover { background: rgba(255,77,106,.08); }
+  }
+
+  &--lg {
+    padding: 16px 32px;
+    font-size: 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  &--icon {
+    padding: 8px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* ── Shared Card ── */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Form Controls ── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    color: var(--text-primary);
+    transition: border-color var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out);
+
+    &::placeholder { color: var(--text-muted); }
+    &:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(26,140,255,.12);
+    }
+  }
+}
+
+/* ── Badge ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 500;
+
+  &--blue   { background: rgba(26,140,255,.10); color: var(--accent-primary); }
+  &--teal   { background: rgba(13,207,180,.10); color: #0AADA0; }
+  &--red    { background: rgba(255,77,106,.10); color: var(--accent-danger); }
+  &--amber  { background: rgba(255,181,71,.12); color: #C98000; }
+  &--gray   { background: var(--bg-subtle);     color: var(--text-secondary); }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }

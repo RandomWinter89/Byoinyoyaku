@@ -1,0 +1,83 @@
+<div class="page-wrapper">
+  <app-header [user]="currentUser"/>
+
+  <main class="create-appt container">
+
+    <div class="create-appt__header">
+      <button class="btn-back" (click)="cancel()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12"/>
+          <polyline points="12 19 5 12 12 5"/>
+        </svg>
+        Back
+      </button>
+      <div>
+        <h1 class="page-title">New Appointment</h1>
+        <p class="page-subtitle">Schedule a visit with a specialist.</p>
+      </div>
+    </div>
+
+    <div class="form-card card">
+
+      @if (error) {
+        <div class="alert alert--error">{{ error }}</div>
+      }
+
+      <!-- Doctor -->
+      <div class="field">
+        <label class="field__label">Doctor <span class="required">*</span></label>
+        @if (loadingDoctors) {
+          <div class="field__skeleton"></div>
+        } @else {
+          <select class="field__select" [(ngModel)]="form.consultantId" name="consultantId">
+            <option value="" disabled>Select a doctor</option>
+            @for (doc of doctors; track doc.id) {
+              <option [value]="doc.id">Dr. {{ doc.firstName }} {{ doc.lastName }}</option>
+            }
+          </select>
+        }
+      </div>
+
+      <!-- Title -->
+      <div class="field">
+        <label class="field__label">Title <span class="required">*</span></label>
+        <input class="field__input" type="text" placeholder="e.g. General check-up"
+               [(ngModel)]="form.title" name="title"/>
+      </div>
+
+      <!-- Treatment -->
+      <div class="field">
+        <label class="field__label">Treatment Type <span class="required">*</span></label>
+        <select class="field__select" [(ngModel)]="form.treatment" name="treatment">
+          <option value="" disabled>Select treatment type</option>
+          @for (t of treatments; track t) {
+            <option [value]="t">{{ t | titlecase }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Date -->
+      <div class="field">
+        <label class="field__label">Date & Time <span class="required">*</span></label>
+        <input class="field__input" type="datetime-local"
+               [(ngModel)]="form.appointmentDate" name="appointmentDate"/>
+      </div>
+
+      <!-- Reason -->
+      <div class="field">
+        <label class="field__label">Reason</label>
+        <textarea class="field__textarea" rows="3" placeholder="Describe your symptoms or reason for visit..."
+                  [(ngModel)]="form.reason" name="reason"></textarea>
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button class="btn btn--secondary" (click)="cancel()" [disabled]="submitting">Cancel</button>
+        <button class="btn btn--primary" (click)="submit()" [disabled]="submitting">
+          @if (submitting) { Booking... } @else { Book Appointment }
+        </button>
+      </div>
+
+    </div>
+  </main>
+</div>
